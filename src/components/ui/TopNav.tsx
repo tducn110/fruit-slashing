@@ -1,5 +1,6 @@
 import { Volume2, VolumeX } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { selectLanguage } from "../../i18n";
 
 interface Props {
   muted: boolean;
@@ -11,7 +12,7 @@ export function TopNav({ muted, onToggleMute }: Props) {
 
   const toggleLanguage = () => {
     const nextLang = (i18n.resolvedLanguage || i18n.language).startsWith('vi') ? 'en' : 'vi';
-    void i18n.changeLanguage(nextLang);
+    selectLanguage(nextLang);
   };
 
   return (

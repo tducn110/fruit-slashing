@@ -1,5 +1,6 @@
 import { ArrowLeft, Clock3, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../i18n";
 import {
   BADGE_COLORS,
   getRank,
@@ -62,7 +63,7 @@ export function DashboardPanel({
     >
       <div className="dashboardBestCard">
         <div className="dashboardBestLabel">{t('game.your_record')}</div>
-        <div className="dashboardBestScore">{bestScore.toLocaleString()}</div>
+        <div className="dashboardBestScore">{formatNumber(bestScore)}</div>
         <div className="dashboardBestRank">{t('game.title')} {getRank(bestScore)}</div>
       </div>
 
@@ -116,7 +117,7 @@ export function LeaderboardScreen({
 
         <div className="leaderboardBestCard">
           <p className="leaderboardEyebrow">{t('game.your_record')}</p>
-          <h1>{bestScore.toLocaleString()}</h1>
+          <h1>{formatNumber(bestScore)}</h1>
           <span>{t('game.title')} {getRank(bestScore)}</span>
         </div>
 
@@ -204,7 +205,7 @@ function RankingRow({
       </div>
 
       <div className="dashboardRankScore">
-        {entry.score > 0 ? entry.score.toLocaleString() : t('game.none')}
+        {entry.score > 0 ? formatNumber(entry.score) : t('game.none')}
       </div>
     </div>
   );

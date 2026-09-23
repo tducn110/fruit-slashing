@@ -102,6 +102,7 @@ describe('useWinkIntegration (Wink SDK v1 Contract)', () => {
       can: vi.fn((cap) => cap === 'submitScore' || cap === 'getLeaderboard'),
       player: { isGuest: false, displayName: 'Wink Player', avatarUrl: null },
       locale: 'vi',
+      setLocale: vi.fn(),
       muted: false,
       status: 'online',
       version: '1.0.0',
@@ -133,6 +134,12 @@ describe('useWinkIntegration (Wink SDK v1 Contract)', () => {
       listeners.locale.forEach((cb) => cb("en-US"));
     });
     expect(getLatest().locale).toBe("en");
+
+    // Test setLocale contract
+    act(() => {
+      getLatest().setLocale("vi");
+    });
+    expect(mockSdk.setLocale).toHaveBeenCalledWith("vi");
 
     // Test host pause event
     expect(getLatest().hostPaused).toBe(false);

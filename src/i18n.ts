@@ -68,18 +68,27 @@ export const persistLanguage = (language: string): void => {
 };
 
 export const applyHostLocale = (value?: string): SupportedLanguage => {
-  if (hasStoredLanguagePreference()) {
-    return i18n.resolvedLanguage?.startsWith('vi') ? 'vi' : 'en';
-  }
   const baseLocale = value?.trim().toLowerCase().split(/[-_]/, 1)[0];
   const normalized: SupportedLanguage = baseLocale === 'vi' ? 'vi' : 'en';
   try {
     isApplyingHostLocale = true;
     void i18n.changeLanguage(normalized);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = normalized;
+    }
   } finally {
     isApplyingHostLocale = false;
   }
   return normalized;
+};
+
+export const selectLanguage = (locale: 'vi' | 'en'): void => {
+  if (typeof window !== 'undefined' && typeof (window as any).Wink?.setLocale === 'function') {
+    (window as any).Wink.setLocale(locale);
+  } else {
+    applyHostLocale(locale);
+    persistLanguage(locale);
+  }
 };
 
 const resources = {
@@ -142,6 +151,8 @@ const resources = {
         language: 'Ngôn ngữ',
         home: 'Trang chủ',
         close: 'Đóng',
+        game_over: 'Kết thúc',
+        game_summary: 'Tổng kết điểm',
       },
       errors: {
         capability_denied: 'Thao tác này không được cấp quyền cho phiên hiện tại.',
@@ -209,6 +220,8 @@ const resources = {
         language: 'Language',
         home: 'Home',
         close: 'Close',
+        game_over: 'Game Over',
+        game_summary: 'Game Summary',
       },
       errors: {
         capability_denied: 'Action not permitted for current session.',

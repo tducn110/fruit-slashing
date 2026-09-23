@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { selectLanguage } from "../../i18n";
 import {
   Music2,
   Play,
@@ -31,7 +32,7 @@ export function PauseOverlay({
 
   const toggleLanguage = () => {
     const nextLang = (i18n.resolvedLanguage || i18n.language).startsWith('vi') ? 'en' : 'vi';
-    void i18n.changeLanguage(nextLang);
+    selectLanguage(nextLang);
   };
 
   return (

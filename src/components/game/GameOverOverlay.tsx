@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Heart } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../i18n";
 import { RewardAdButton } from "./RewardAdButton";
 
 interface GameOverOverlayProps {
@@ -39,7 +40,7 @@ function ScoreCard({ displayScore, canDoubleScore }: { displayScore: number; can
   return (
     <DecisionCard>
       <div className="scoreLabel">{t('game.score')}</div>
-      <div className="scoreValue">{displayScore.toLocaleString()} {t('game.points')}</div>
+      <div className="scoreValue">{formatNumber(displayScore)} {t('game.points')}</div>
       <div className="scoreMeta">
         {canDoubleScore ? t('game.choose_double_or_end') : t('game.score_doubled_choose_end')}
       </div>
@@ -75,7 +76,7 @@ export function GameOverOverlay({
 
   if (mode === "continue" && canContinue) {
     return (
-      <div className="gameOverOverlay" role="dialog" aria-modal="true" aria-label="Game Over">
+      <div className="gameOverOverlay" role="dialog" aria-modal="true" aria-label={t('game.game_over', 'Game Over')}>
         <div className="gameOverCard">
           <HeartHUD />
           <RewardAdButton 
@@ -92,7 +93,7 @@ export function GameOverOverlay({
   }
 
   return (
-    <div className="gameOverOverlay" role="dialog" aria-modal="true" aria-label="Game Summary">
+    <div className="gameOverOverlay" role="dialog" aria-modal="true" aria-label={t('game.game_summary', 'Game Summary')}>
       <div className="gameOverCard">
         <ScoreCard 
           displayScore={displayScore} 

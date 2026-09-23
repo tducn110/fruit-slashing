@@ -1,5 +1,6 @@
 import { Medal, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { formatNumber } from "../../i18n";
 import { getRank } from "../../lib/localScores";
 import { HeroBackdrop } from "./HeroBackdrop";
 import { HeroPeanutAnimation } from "./HeroPeanutAnimation";
@@ -89,7 +90,7 @@ export function HeroSection({ onPlay, onOpenLeaderboard, bestScore }: Props) {
               <Trophy size={16} />
               {t('game.best_score')}
             </span>
-            <strong className="heroStatValue">{bestScore.toLocaleString()}</strong>
+            <strong className="heroStatValue">{formatNumber(bestScore)}</strong>
           </div>
           <div className="heroStatCard">
             <span className="heroStatLabel">
